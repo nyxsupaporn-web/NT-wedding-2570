@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f9f8f4">
 <!-- NT Wedding V7.8: peach-lace full-width, uncropped florals, font choices -->
 <meta name="description" content="การ์ดเชิญงานมงคลสมรสและขึ้นบ้านใหม่ Nick & Toek · 15 พฤษภาคม 2570">
-<title>NICK & TOEK · Our Wedding</title>
+<title>NICK & TOEK · Our Wedding</title><meta name="nt-wedding-version" content="7.25.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1879,7 +1879,8 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
 #gift .gift-area{width:min(100%,420px)!important;max-width:420px!important;padding-top:12px!important}#gift .gift-area.open{padding-top:clamp(140px,44vw,190px)!important}#gift .gift-box,#gift .gift-area.open .gift-box{width:95%!important;max-width:420px!important;height:auto!important;aspect-ratio:1.17!important;transform:none!important;margin:0 auto 10px!important}#gift .gift-area .gift-reveal{top:0!important;width:clamp(120px,40vw,170px)!important;max-width:170px!important;transform:translate(-50%,160%) scale(.12)!important;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .45s,visibility .9s!important}#gift .gift-area.open .gift-reveal{transform:translate(-50%,0) scale(1)!important;visibility:visible!important;opacity:1!important}#gift .gift-area .gift-reveal img{background:white!important;object-fit:contain!important;max-height:none!important}#gift .gift-area.has-custom .gift-custom-base{object-fit:contain!important}#gift .gift-area.nt723-no-qr.open{padding-top:100px!important}
 .nt723-remove{display:inline-block!important;font:inherit;font-size:11px!important;border:1px solid #d9d9d1!important;border-radius:10px!important;padding:5px 9px!important;margin:5px 3px!important;color:#9d5959;background:white!important;cursor:pointer}.footer{padding-bottom:clamp(125px,38vw,190px)!important}
 </style>
-<style id="nt723-polish">#nt723VenuePanel.nt723-map-label #nt723Map{color:white;background:#73884d;font-weight:600;font-size:3cqw}#gift .gift-area:not(.has-custom) .gift-box,#gift .gift-area:not(.has-custom).open .gift-box{width:175px!important;height:147px!important;aspect-ratio:auto!important;transform:scale(1.45)!important;margin:30px auto 42px!important}#gift .gift-area:not(.has-custom).open .gift-lid{transform:none!important}#gift .gift-area:not(.has-custom).open .gift-bow{transform:translateX(-50%)!important}#gift .gift-area.open:not(.nt723-no-qr){padding-top:calc(clamp(120px,40vw,170px) + 24px)!important}#gift .gift-area.open .gift-reveal{animation:nt723Rise 1s cubic-bezier(.2,.7,.2,1) both!important}@keyframes nt723Rise{0%{transform:translate(-50%,150%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,0) scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){#gift .gift-area.open .gift-reveal{animation:none!important}}#nt723VenueAddress{font-size:2.65cqw}#nt723VenuePanel{width:100%}#gallery.nt723-hanging .nt723-rope{top:13%!important}</style></head>
+<style id="nt723-polish">#nt723VenuePanel.nt723-map-label #nt723Map{color:white;background:#73884d;font-weight:600;font-size:3cqw}#gift .gift-area:not(.has-custom) .gift-box,#gift .gift-area:not(.has-custom).open .gift-box{width:175px!important;height:147px!important;aspect-ratio:auto!important;transform:scale(1.45)!important;margin:30px auto 42px!important}#gift .gift-area:not(.has-custom).open .gift-lid{transform:none!important}#gift .gift-area:not(.has-custom).open .gift-bow{transform:translateX(-50%)!important}#gift .gift-area.open:not(.nt723-no-qr){padding-top:calc(clamp(120px,40vw,170px) + 24px)!important}#gift .gift-area.open .gift-reveal{animation:nt723Rise 1s cubic-bezier(.2,.7,.2,1) both!important}@keyframes nt723Rise{0%{transform:translate(-50%,150%) scale(.12);opacity:0}20%{opacity:1}100%{transform:translate(-50%,0) scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){#gift .gift-area.open .gift-reveal{animation:none!important}}#nt723VenueAddress{font-size:2.65cqw}#nt723VenuePanel{width:100%}#gallery.nt723-hanging .nt723-rope{top:13%!important}</style><style id="nt7251-editor-performance">body:has(#editorOverlay.show) #intro *,body:has(#editorOverlay.show) #ambientPetals *{animation-play-state:paused!important}#editorBody .asset-edit img{content-visibility:auto}</style>
+</head>
 <body class="locked">
 <div id="intro" data-env-style="artwork" role="dialog" aria-label="เปิดซองการ์ดแต่งงาน">
  <div class="intro-copy">You Are Invited<span>TO OUR WEDDING</span></div>
@@ -2145,16 +2146,21 @@ async function writeStoredDraft(snapshot){
 }
 // Keep only edits rather than re-saving all bundled 8-12 MB of default artwork.
 // This makes saving much faster on Safari and reduces storage/quota failures.
+function nt7251Equal(a,b){
+ if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+ const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&ak.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&nt7251Equal(a[k],b[k]));
+}
+function nt7251Copy(v){if(Array.isArray(v))return v.map(nt7251Copy);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,nt7251Copy(x)]));return v;}
 function makeDraftSnapshot(){
  const changed={__draftMode:'delta-v69',__baseMark:baseMark};
  for(const [k,value] of Object.entries(data)){
   if(['images','details','settings','colors'].includes(k)){
    const diff={};
    for(const [name,item] of Object.entries(value||{})){
-    if(item !== base[k]?.[name])diff[name]=item;
+    if(!nt7251Equal(item,base[k]?.[name]))diff[name]=item;
    }
    if(Object.keys(diff).length)changed[k]=diff;
-  }else if(value!==base[k]&&JSON.stringify(value)!==JSON.stringify(base[k]))changed[k]=value;
+  }else if(!nt7251Equal(value,base[k]))changed[k]=value;
  }
  return changed;
 }
@@ -2166,26 +2172,40 @@ function applySavedSnapshot(saved){
  }
  // A delta contains only changed fields; legacy snapshots contain whole sections.
  // Both are re-applied over the CURRENT published version, preserving newly added defaults.
- delete merged.__draftMode;delete merged.__baseMark;
+ delete merged.__draftMode;delete merged.__baseMark;delete merged.__textJournal;
  if(saved.images?.venueFrame && saved.settings?.venueFrameMode===undefined){merged.settings.venueFrameMode='custom';merged.settings.venueCoverText=true;merged.settings.venueNameRect='40,50,20,8';merged.settings.venueAddressRect='40,56,20,13';merged.settings.venueMapRect='36,78,28,15';}if(saved.images?.galleryFrame && saved.settings?.galleryFrameMode===undefined)merged.settings.galleryFrameMode='custom';
  // V7.7: withdrawn presets must not reappear through an older iPhone draft.
  const retired=new Set(['laceRose','roseGardenNew','gardenArchNew','mountainNew','cherryNew','green','rose','lace','garden']);
  for(const key of retired){delete merged.images['envPreset_'+key];delete merged.images['envBlank_'+key];delete merged.images['envBow_'+key]}
  if(retired.has(merged.settings.envelopePreset))merged.settings.envelopePreset='goldenRose';
- return clone(merged);
+ return nt7251Copy(merged);
 }
+const nt7251JournalKey='nt-wedding-text-v1:'+baseMark;
+let nt7251PendingText={};
+function nt7251JournalRaw(){try{return localStorage.getItem(nt7251JournalKey)||''}catch(e){return ''}}
+function nt7251WriteText(path,value){
+ nt7251PendingText[path]=value;
+ try{localStorage.setItem(nt7251JournalKey,JSON.stringify(nt7251PendingText))}catch(e){/* IndexedDB remains the normal save path */}
+}
+function nt7251RecoverText(saved){
+ const raw=nt7251JournalRaw();if(!raw)return;
+ if(raw===saved?.__textJournal){try{localStorage.removeItem(nt7251JournalKey)}catch(e){}return;}
+ try{const edits=JSON.parse(raw);for(const [path,value] of Object.entries(edits)){if(!/^(details|settings|timeline|gallery)\./.test(path)||path.split('.').some(k=>['__proto__','constructor','prototype'].includes(k)))continue;const parts=path.split('.');let obj=data;for(const k of parts.slice(0,-1))obj=obj?.[k];if(obj&&typeof obj==='object'){obj[parts.at(-1)]=value;nt7251PendingText[path]=value;}}draft=true;persist(1000);}catch(e){console.warn('Text recovery:',e);}
+}
+function nt7251ClearText(){nt7251PendingText={};try{localStorage.removeItem(nt7251JournalKey)}catch(e){}}
 function commitDraft(){
  clearTimeout(saveTimer);saveTimer=null;
  // Serialize transactions so older delayed autosaves never overwrite the latest click.
- draft=true;const snapshot=clone(makeDraftSnapshot());
- saveChain=saveChain.catch(()=>{}).then(()=>writeStoredDraft(snapshot));
+ draft=true;const snapshot=nt7251Copy(makeDraftSnapshot()), raw=nt7251JournalRaw();
+ if(raw)snapshot.__textJournal=raw;
+ saveChain=saveChain.catch(()=>{}).then(()=>writeStoredDraft(snapshot)).then(result=>{if(raw&&nt7251JournalRaw()===raw)nt7251ClearText();return result;});
  return saveChain;
 }
-function persist(){
+function persist(delay=900){
  draft=true;clearTimeout(saveTimer);
  saveTimer=setTimeout(()=>{commitDraft().catch(()=>{
   if(!storeErrorShown){storeErrorShown=true;inform('บันทึกอัตโนมัติไม่สำเร็จ กรุณาดาวน์โหลด index.html สำรองไว้')}
- })},300);
+ })},delay);
 }
 async function saveDraftAction(){
  if(!q.has('edit')){q.set('edit','1');try{history.replaceState({},'',location.pathname+'?'+q.toString()+location.hash)}catch(e){}}
@@ -2198,11 +2218,12 @@ async function restoreSavedDraft(){
  try{
   const saved=await readStoredDraft();
   if(saved&&(saved.__draftMode==='delta-v69'||(saved.images&&saved.details))){
-   if(saved.__baseMark && saved.__baseMark!==baseMark){const yes=confirm('เว็บออนไลน์เปลี่ยนจากครั้งที่คุณบันทึกฉบับร่างไว้\nกดตกลงเพื่อกู้ฉบับร่างในเครื่อง หรือยกเลิกเพื่อใช้เว็บที่เผยแพร่แล้ว');if(!yes){data=clone(base);draft=false;return;}}
+   if(saved.__baseMark && saved.__baseMark!==baseMark){const yes=confirm('เว็บออนไลน์เปลี่ยนจากครั้งที่คุณบันทึกฉบับร่างไว้\nกดตกลงเพื่อกู้ฉบับร่างในเครื่อง หรือยกเลิกเพื่อใช้เว็บที่เผยแพร่แล้ว');if(!yes){nt7251ClearText();data=clone(base);draft=false;return;}}
    data=applySavedSnapshot(saved);
    draft=true;
   }else if(draft){await commitDraft()} // import old localStorage edits, if any
- }catch(e){console.warn('Using current/legacy draft without IndexedDB:',e)}
+  nt7251RecoverText(saved);
+ }catch(e){console.warn('Using current/legacy draft without IndexedDB:',e);nt7251RecoverText(null)}
 }
 
 function installAmbientPetals(){
@@ -2428,7 +2449,7 @@ function nt723RemoveControls(){document.querySelectorAll('#editorBody input[type
  await commitDraft().catch(()=>inform('บันทึกไม่ได้ กรุณาส่งออก HTML'));render();drawEditor();};});}
 async function nt723ClearRegions(src,seeds){return new Promise(resolve=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);const w=c.width,h=c.height,p=ctx.getImageData(0,0,w,h),v=p.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;const push=i=>{if(i<0||i>=seen.length||seen[i])return;seen[i]=1;const j=i*4;if(v[j+3]===0||(Math.min(v[j],v[j+1],v[j+2])>242&&Math.max(v[j],v[j+1],v[j+2])-Math.min(v[j],v[j+1],v[j+2])<13)){queue[tail++]=i;v[j+3]=0;}};for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}for(const [x,y] of seeds)push(Math.floor(y*h)*w+Math.floor(x*w));while(head<tail){const i=queue[head++];if(i%w)push(i-1);if(i%w<w-1)push(i+1);push(i-w);push(i+w)}ctx.putImageData(p,0,0);const out=c.toDataURL('image/webp',.9);resolve(out.startsWith('data:image/webp')?out:c.toDataURL('image/png'));}catch(e){resolve(src)}};im.onerror=()=>resolve(src);im.src=src;});}
 
-function render(){if(!data.images)data.images={};for(const k of ['bowPreset_peachLace','bowPreset_peachNT','bowPreset_rosePearl','bowPreset_sagePearl','bowPreset_champagneJewel','bowPreset_burgundyRose','bowPreset_ivoryRoseLace','bowPreset_silverCrystal','bowPreset_mintOrganza']){if(base.images&&base.images[k])data.images[k]=base.images[k]}rgbVars();const o=data.details,s=data.settings;
+function render(){if(editing)return;if(!data.images)data.images={};for(const k of ['bowPreset_peachLace','bowPreset_peachNT','bowPreset_rosePearl','bowPreset_sagePearl','bowPreset_champagneJewel','bowPreset_burgundyRose','bowPreset_ivoryRoseLace','bowPreset_silverCrystal','bowPreset_mintOrganza']){if(base.images&&base.images[k])data.images[k]=base.images[k]}rgbVars();const o=data.details,s=data.settings;
  $('intro').style.display=s.introEnabled?'':'none';if(!s.introEnabled){document.body.classList.remove('locked')}
  document.title=`${o.brideNick} & ${o.groomNick} | Wedding Invitation`;
  txt('introNames',o.brideNick+' & '+o.groomNick);txt('envTitle',o.envelopeTitle||o.brideNick+' & '+o.groomNick);txt('brand',(o.brideNick+' & '+o.groomNick).toUpperCase());txt('theWedding',o.headline);txt('heroCaption',o.heroCaption);txt('heroNames',o.brideNick+' & '+o.groomNick);txt('heroWelcome',o.welcome);
@@ -2706,14 +2727,14 @@ async function editorOpen(){
  if(!draftLoadedForSession){
   await restoreSavedDraft();draftLoadedForSession=true;render();
  }
- editing=true;$('editorOverlay').classList.add('show');document.body.classList.add('locked');drawEditor();
+ try{const last=sessionStorage.getItem('nt7251-tab');if(tabs.some(([k])=>k===last))tab=last;}catch(e){} editing=true;$('editorOverlay').classList.add('show');document.body.classList.add('locked');drawEditor();
 }
-function editorClose(){editing=false;$('editorOverlay').classList.remove('show');document.body.classList.remove('locked')}
+function editorClose(){if(!editing)return;document.activeElement?.blur();editing=false;$('editorOverlay').classList.remove('show');document.body.classList.remove('locked');$('editorBody').replaceChildren();render();if(draft)commitDraft().catch(()=>inform('บันทึกฉบับร่างไม่สำเร็จ กรุณาส่งออก HTML'));}
 $('editLink').onclick=e=>{e.preventDefault();editorOpen().catch(err=>inform('โหลดฉบับร่างไม่ได้: '+err.message))};$('closeEditor').onclick=editorClose;$('previewBtn').onclick=editorClose;
 function field(path,label,type='text',extra=''){let v=get(path);v=v===undefined?'':v;let attr='data-path="'+safe(path)+'"';return `<div class="editor-field"><label>${safe(label)}</label>${type==='textarea'?`<textarea ${attr}>${safe(v)}</textarea>`:type==='select'?`<select ${attr}>${extra}</select>`:`<input ${attr} type="${type}" value="${safe(v)}" ${extra}>`}</div>`}
 function optionSet(path,opts){const value=get(path);return opts.map(([v,n])=>`<option value="${safe(v)}" ${value===v?'selected':''}>${safe(n)}</option>`).join('')}
 function get(path){return path.split('.').reduce((acc,k)=>acc?.[k],data)}
-function put(path,v){const p=path.split('.');let cur=data;for(let i=0;i<p.length-1;i++)cur=cur[p[i]];cur[p[p.length-1]]=v;persist();render()}
+function put(path,v,{typing=false}={}){const p=path.split('.');let cur=data;for(let i=0;i<p.length-1;i++)cur=cur[p[i]];if(cur[p[p.length-1]]===v)return;cur[p[p.length-1]]=v;if(typing)nt7251WriteText(path,v);persist(typing?1600:500);if(!editing)render()}
 function editableAsset(key,label){const src=data.images[key]||'';return `<div class="asset-edit"><img src="${safe(src)}" alt="${safe(label)}"><div><b>${safe(label)}</b><input type="file" accept="image/*" data-imgkey="${safe(key)}"><small>เลือกรูปจาก iPhone (ระบบลดขนาดให้)</small></div></div>`}
 function nt719Asset(key,label,fallback=''){const src=data.images[key]||fallback;return `<div class="asset-edit">${src?`<img src="${safe(src)}" alt="${safe(label)}">`:''}<div><b>${safe(label)}</b><input type="file" accept="image/*" data-imgkey="${safe(key)}">${data.images[key]?`<button type="button" class="nt719-asset-reset" data-timeline-reset="${safe(key)}">คืนค่าเดิม</button>`:''}</div></div>`}
 function rowTimeline(ev,i){return `<div class="edit-row"><b>รายการที่ ${i+1}</b>${field('timeline.'+i+'.time','เวลา (เช่น 09:09)')}${field('timeline.'+i+'.label','รายละเอียด','textarea')}<div class="asset-edit"><img src="${safe(nt717Icon(ev,i,data.settings))}" alt="ไอคอน"><div><b>เปลี่ยนรูปด้านใน / ไอคอนพิธี</b><input type="file" accept="image/*" data-eventimg="${i}"><button type="button" class="nt719-asset-reset" data-eventiconreset="${i}">คืนรูปเดิม</button></div></div>${['art-scroll','art-connected'].includes(data.settings.timelineStyle)?`<div class="asset-edit">${(ev.frame||data.images.timelineScrollFrame)?`<img src="${safe(ev.frame||data.images.timelineScrollFrame)}" alt="กรอบพิธี">`:''}<div><b>กรอบภาพเฉพาะพิธีนี้ (ไม่บังคับ)</b><input type="file" accept="image/*" data-eventframe="${i}">${ev.frame?`<button type="button" class="nt719-asset-reset" data-eventframereset="${i}">ใช้กรอบรวม</button>`:''}</div></div>`:''}<div class="buttons"><button type="button" data-eventmove="${i},-1">↑</button><button type="button" data-eventmove="${i},1">↓</button><button type="button" data-eventdel="${i}">ลบ</button></div></div>`}
@@ -2753,21 +2774,21 @@ ${nt719Asset('timelineScrollFrame','กรอบภาพรวมทุกพ�
 <h3 class="edit-section-label">แก้เวลาและข้อความแต่ละพิธี</h3>${data.timeline.map(rowTimeline).join('')}<button class="add-btn" id="addEvent">＋ เพิ่มรายการกำหนดการ</button><h3 class="edit-section-label">DRESS CODE</h3>${field('settings.dressShape','รูปแบบสัญลักษณ์สี','select',optionSet('settings.dressShape',[['heart','หัวใจ ♥'],['circle','วงกลม ●'],['flower','ดอกไม้ ✿']]))}<div class="editor-help">เลือกจำนวนสีได้เอง กดเพิ่มหรือกดลบได้</div>${data.palette.map((color,i)=>`<div class="edit-row" style="display:flex;align-items:center;gap:12px"><span>สี ${i+1}</span><input type="color" data-pal="${i}" value="${safe(color)}" style="width:65px;height:40px"><button type="button" data-paldel="${i}" style="border:0;background:#fff;color:#855">ลบ</button></div>`).join('')}<button class="add-btn" id="addColor">＋ เพิ่มสี</button>`;
  if(tab==='gallery')html=`<h3 class="edit-section-label">แกลเลอรี่ภาพบ่าวสาว</h3>${editableAsset('galleryTitleArt','รูปหัวข้อแกลเลอรี่ / Our Love Story (ไม่บังคับ)')}${editableAsset('galleryFrame','กรอบรูปแกลเลอรี่รวม (ไม่บังคับ)')}${field('settings.galleryStyle','รูปแบบแสดงรูป','select',optionSet('settings.galleryStyle',[['polaroidClip','โพลารอยด์ไม้หนีบ เลื่อนซ้าย–ขวา (ใหม่)'],['portrait','รูปแนวตั้ง'],['square','รูปสี่เหลี่ยมจัตุรัส'],['wide','รูปแนวนอน'],['rounded','กรอบมนพิเศษ'],['soft','เงานุ่ม'],['polaroid','สไตล์โพลารอยด์'],['cinema','ภาพยนตร์']]))}${field('settings.galleryAutoplay','เล่นภาพอัตโนมัติ','select',optionSet('settings.galleryAutoplay',[[false,'เลื่อนเอง'],[true,'เลื่อนอัตโนมัติทุก 4.5 วินาที']]))}${data.gallery.map(galleryItem).join('')}<button class="add-btn" id="addPhoto">＋ เพิ่มรูปในแกลเลอรี่</button><p class="muted-note">เปลี่ยนรูปหัวข้อและกรอบของแกลเลอรี่ได้จากด้านบน แตะลูกศร ↑ ↓ เพื่อสลับลำดับรูป ข้อมูลจะรวมในไฟล์ HTML ที่ดาวน์โหลด</p>`;
  if(tab==='connections')html=`<h3 class="edit-section-label">เชื่อมต่อบริการออนไลน์</h3><div class="editor-help">GitHub Pages รองรับเว็บไซต์ แต่ไม่เก็บคำตอบ/คำอวยพรจากแขกให้เอง ต้องใช้ Google Forms และ Google Apps Script ตามไฟล์คู่มือที่ให้ (V7.21 มีไฟล์ Code.gs สำหรับรับคำอวยพรจริง)</div>${field('details.googleFormUrl','ลิงก์ Google Forms สำหรับ RSVP','url')}${field('details.wishesEndpoint','ลิงก์ Google Apps Script สำหรับคำอวยพร','url')}${field('details.mapUrl','ลิงก์ Google Maps / Google Maps Directions','url')}<p class="muted-note">Google Form ตั้งค่าคำถาม: ชื่อ-สกุล / ชื่อเล่น / มากี่คน / ฝั่งเจ้าสาวหรือเจ้าบ่าว / สามารถร่วมงานได้ไหม / ผู้ติดตาม / แพ้อาหาร พร้อมแยกส่วนกรณีไม่มา และปิดการจำกัดอีเมล</p><button type="button" id="clearDraft" class="add-btn">ล้างฉบับแก้ไขเฉพาะเครื่อง</button>`;
- if(tab==='connections')html='<h3 class="edit-section-label">นำข้อมูลจากการ์ดเวอร์ชันก่อนมาใช้</h3><p class="muted-note">เลือก index.html ที่ส่งออกจากเว็บเดิม จะนำเฉพาะข้อมูล รูป และการตั้งค่าเข้ามา ไม่เปลี่ยนโค้ด V7.23</p><input type="file" id="nt723Import">'+html;if(tab==='images')html=nt723VenueEditor()+html;if(tab==='gallery')html=nt723GalleryEditor()+html;$('editorBody').innerHTML=html;nt723RemoveControls();nt720SetupCrop();if(tab==='intro')renderEnvelopePresetThumbnails();}
-$('editorTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;drawEditor()};
+ if(tab==='connections')html='<h3 class="edit-section-label">นำข้อมูลจากการ์ดเวอร์ชันก่อนมาใช้</h3><p class="muted-note">เลือก index.html ที่ส่งออกจากเว็บเดิม จะนำเฉพาะข้อมูล รูป และการตั้งค่าเข้ามา ไม่เปลี่ยนโค้ด V7.23</p><input type="file" id="nt723Import">'+html;if(tab==='images')html=nt723VenueEditor()+html;if(tab==='gallery')html=nt723GalleryEditor()+html;$('editorBody').innerHTML=html.replace(/<img\b(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"');nt723RemoveControls();nt720SetupCrop();if(tab==='intro')renderEnvelopePresetThumbnails();}
+$('editorTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;try{sessionStorage.setItem('nt7251-tab',tab)}catch(e){}drawEditor()};
 $('editorBody').addEventListener('change',async e=>{let el=e.target;
  const fileBusy=el.type==='file'&&el.files?.length;if(fileBusy){$('saveDraftBtn').disabled=true;$('exportBtn').disabled=true;$('editorBody').inert=true;$('editorTabs').inert=true;}try{
  if(el.matches('[data-crop-axis]')){nt720UpdateCrop(el.closest('[data-crop-key]'),el.dataset.cropAxis,el.value);persist();return}
  if(el.matches('[data-path]')){let v=el.value;if(v==='true'||v==='false')v=(v==='true');if(el.dataset.path==='colors.bow')data.settings.bowColorMode='custom';put(el.dataset.path,v);if(el.dataset.path==='settings.floatingPetals')installAmbientPetals();if(el.tagName==='SELECT')drawEditor();return}
  if(el.matches('[data-pal]')){data.palette[+el.dataset.pal]=el.value;persist();render();return}
- if(el.matches('[data-imgkey]')){let f=el.files[0];if(!f)return;data.images[el.dataset.imgkey]=await imageData(f);data.settings.removedAssets=(data.settings.removedAssets||[]).filter(k=>k!==el.dataset.imgkey);if(['customCouplePairFrame','customCoupleFrameBride','customCoupleFrameGroom','galleryFrame'].includes(el.dataset.imgkey)&&f.type==='image/jpeg')data.images[el.dataset.imgkey]=await nt723ClearRegions(data.images[el.dataset.imgkey],el.dataset.imgkey==='customCouplePairFrame'?[[.28,.54],[.72,.54]]:[[.5,.5]]);if(el.dataset.imgkey==='detailWatercolor'){data.images.detailWatercolor=await nt721Mirror(data.images.detailWatercolor);data.settings.detailWatercolorEnabled=true;}if(el.dataset.imgkey==='venueFrame'){data.settings.venueFrameMode='custom';data.settings.venueCoverText=true;}if(el.dataset.imgkey==='galleryFrame'){data.settings.galleryFrameMode='custom';data.settings.galleryStyle='polaroidClip';}if(el.dataset.imgkey==='wishPanel')data.settings.wishPanelEnabled=true;if(el.dataset.imgkey==='dressFrame')data.settings.dressFrameEnabled=true;if(el.dataset.imgkey==='customCoupleFrameBride'||el.dataset.imgkey==='customCoupleFrameGroom')data.settings.pairFramePreset='custom-split';if(el.dataset.imgkey==='envelopeArtwork'||el.dataset.imgkey==='customEnvelopeBlank'){data.settings.envelopePreset='custom';data.settings.envelopeArtworkEnabled=true;}if(el.dataset.imgkey==='customCouplePairFrame')data.settings.pairFramePreset='custom';if(el.dataset.imgkey==='customMusicFrame'){data.images.customMusicFrame=await nt711ClearWhite(data.images.customMusicFrame);data.settings.musicFramePreset='custom';}if(el.dataset.imgkey==='timelineArtwork'){data.settings.timelineStyle='art-upload';}if(el.dataset.imgkey==='timelineScrollFrame'&&!['art-scroll','art-connected'].includes(data.settings.timelineStyle)){data.settings.timelineStyle='art-scroll';}render();drawEditor();await commitDraft();inform('เปลี่ยนรูปและบันทึกฉบับร่างแล้ว');return}
- if(el.matches('[data-eventframe]')){const f=el.files[0];if(!f)return;data.timeline[+el.dataset.eventframe].frame=await imageData(f);data.timeline[+el.dataset.eventframe].frameHidden=false;render();drawEditor();await commitDraft();inform('บันทึกกรอบพิธีแล้ว');return}
- if(el.matches('[data-eventimg]')){let f=el.files[0];if(!f)return;data.timeline[+el.dataset.eventimg].icon=await imageData(f);data.timeline[+el.dataset.eventimg].customIcon=true;data.timeline[+el.dataset.eventimg].iconHidden=false;render();drawEditor();await commitDraft();inform('บันทึกไอคอนพิธีแล้ว');return}
- if(el.matches('[data-galleryimg]')){let f=el.files[0];if(!f)return;data.gallery[+el.dataset.galleryimg].src=await imageData(f);render();drawEditor();await commitDraft();inform('บันทึกรูปแกลเลอรี่แล้ว');return}
- if(el.id==='nt723Import'){const f=el.files[0];if(!f)return;try{const text=await f.text();const match=text.match(/<script[^>]*id=[\"']initial-data[\"'][^>]*>([\s\S]*?)<\/script>/i);if(!match)throw Error('ไม่พบข้อมูลการ์ด');const old=JSON.parse(match[1]);if(!old.images||!old.details||!old.settings||!Array.isArray(old.timeline)||!Array.isArray(old.gallery))throw Error('รูปแบบข้อมูลไม่ถูกต้อง');if(!confirm('นำข้อมูลจากไฟล์นี้มาแทนฉบับร่างปัจจุบัน?'))return;data=applySavedSnapshot(old);await commitDraft();render();drawEditor();inform('นำเข้าข้อมูลสำเร็จ');}catch(err){inform('นำเข้าไม่ได้: '+err.message)}return;}if(el.id==='songUpload'){let f=el.files[0];if(!f)return;if(f.size>6*1024*1024){inform('ไฟล์เพลงใหญ่กว่า 6MB กรุณาลดขนาดก่อน');return}const ext=f.name.split('.').pop().toLowerCase();const types={mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',flac:'audio/flac',webm:'audio/webm'};if(!types[ext]&&!f.type.startsWith('audio/')){inform('กรุณาเลือกไฟล์เสียง MP3 / M4A / WAV');return}data.music=(await fileData(f)).replace(/^data:[^;,]*/, 'data:'+(types[ext]||f.type));data.details.songName=await nt724ReadTitle(f);data.settings.songFileName=f.name;await commitDraft().catch(()=>inform('บันทึกเพลงไม่ได้'));render();drawEditor();inform('เพิ่มเพลงแล้ว: '+data.details.songName);return}
+ if(el.matches('[data-imgkey]')){let f=el.files[0];if(!f)return;data.images[el.dataset.imgkey]=await imageData(f);data.settings.removedAssets=(data.settings.removedAssets||[]).filter(k=>k!==el.dataset.imgkey);if(['customCouplePairFrame','customCoupleFrameBride','customCoupleFrameGroom','galleryFrame'].includes(el.dataset.imgkey)&&f.type==='image/jpeg')data.images[el.dataset.imgkey]=await nt723ClearRegions(data.images[el.dataset.imgkey],el.dataset.imgkey==='customCouplePairFrame'?[[.28,.54],[.72,.54]]:[[.5,.5]]);if(el.dataset.imgkey==='detailWatercolor'){data.images.detailWatercolor=await nt721Mirror(data.images.detailWatercolor);data.settings.detailWatercolorEnabled=true;}if(el.dataset.imgkey==='venueFrame'){data.settings.venueFrameMode='custom';data.settings.venueCoverText=true;}if(el.dataset.imgkey==='galleryFrame'){data.settings.galleryFrameMode='custom';data.settings.galleryStyle='polaroidClip';}if(el.dataset.imgkey==='wishPanel')data.settings.wishPanelEnabled=true;if(el.dataset.imgkey==='dressFrame')data.settings.dressFrameEnabled=true;if(el.dataset.imgkey==='customCoupleFrameBride'||el.dataset.imgkey==='customCoupleFrameGroom')data.settings.pairFramePreset='custom-split';if(el.dataset.imgkey==='envelopeArtwork'||el.dataset.imgkey==='customEnvelopeBlank'){data.settings.envelopePreset='custom';data.settings.envelopeArtworkEnabled=true;}if(el.dataset.imgkey==='customCouplePairFrame')data.settings.pairFramePreset='custom';if(el.dataset.imgkey==='customMusicFrame'){data.images.customMusicFrame=await nt711ClearWhite(data.images.customMusicFrame);data.settings.musicFramePreset='custom';}if(el.dataset.imgkey==='timelineArtwork'){data.settings.timelineStyle='art-upload';}if(el.dataset.imgkey==='timelineScrollFrame'&&!['art-scroll','art-connected'].includes(data.settings.timelineStyle)){data.settings.timelineStyle='art-scroll';}await commitDraft();render();drawEditor();inform('เปลี่ยนรูปและบันทึกฉบับร่างแล้ว');return}
+ if(el.matches('[data-eventframe]')){const f=el.files[0];if(!f)return;data.timeline[+el.dataset.eventframe].frame=await imageData(f);data.timeline[+el.dataset.eventframe].frameHidden=false;await commitDraft();render();drawEditor();inform('บันทึกกรอบพิธีแล้ว');return}
+ if(el.matches('[data-eventimg]')){let f=el.files[0];if(!f)return;data.timeline[+el.dataset.eventimg].icon=await imageData(f);data.timeline[+el.dataset.eventimg].customIcon=true;data.timeline[+el.dataset.eventimg].iconHidden=false;await commitDraft();render();drawEditor();inform('บันทึกไอคอนพิธีแล้ว');return}
+ if(el.matches('[data-galleryimg]')){let f=el.files[0];if(!f)return;data.gallery[+el.dataset.galleryimg].src=await imageData(f);await commitDraft();render();drawEditor();inform('บันทึกรูปแกลเลอรี่แล้ว');return}
+ if(el.id==='nt723Import'){const f=el.files[0];if(!f)return;try{const text=await f.text();const match=text.match(/<script[^>]*id=[\"']initial-data[\"'][^>]*>([\s\S]*?)<\/script>/i);if(!match)throw Error('ไม่พบข้อมูลการ์ด');const old=JSON.parse(match[1]);if(!old.images||!old.details||!old.settings||!Array.isArray(old.timeline)||!Array.isArray(old.gallery))throw Error('รูปแบบข้อมูลไม่ถูกต้อง');if(!confirm('นำข้อมูลจากไฟล์นี้มาแทนฉบับร่างปัจจุบัน?'))return;nt7251ClearText();data=applySavedSnapshot(old);await commitDraft();render();drawEditor();inform('นำเข้าข้อมูลสำเร็จ');}catch(err){inform('นำเข้าไม่ได้: '+err.message)}return;}if(el.id==='songUpload'){let f=el.files[0];if(!f)return;if(f.size>6*1024*1024){inform('ไฟล์เพลงใหญ่กว่า 6MB กรุณาลดขนาดก่อน');return}const ext=f.name.split('.').pop().toLowerCase();const types={mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',flac:'audio/flac',webm:'audio/webm'};if(!types[ext]&&!f.type.startsWith('audio/')){inform('กรุณาเลือกไฟล์เสียง MP3 / M4A / WAV');return}data.music=(await fileData(f)).replace(/^data:[^;,]*/, 'data:'+(types[ext]||f.type));data.details.songName=await nt724ReadTitle(f);data.settings.songFileName=f.name;await commitDraft().catch(()=>inform('บันทึกเพลงไม่ได้'));render();drawEditor();inform('เพิ่มเพลงแล้ว: '+data.details.songName);return}
  }catch(err){inform('เปิดไฟล์ไม่ได้: '+err.message)}finally{if(fileBusy){$('saveDraftBtn').disabled=false;$('exportBtn').disabled=false;$('editorBody').inert=false;$('editorTabs').inert=false;}}
 });
-$('editorBody').addEventListener('input',e=>{let el=e.target;if(el.matches('[data-crop-axis]')){nt720UpdateCrop(el.closest('[data-crop-key]'),el.dataset.cropAxis,el.value);return}if(el.matches('[data-path]')&&el.type!=='color'&&el.tagName!=='SELECT'){let v=el.value;put(el.dataset.path,v)}});
+$('editorBody').addEventListener('input',e=>{let el=e.target;if(el.matches('[data-crop-axis]')){nt720UpdateCrop(el.closest('[data-crop-key]'),el.dataset.cropAxis,el.value);return}if(el.matches('[data-path]')&&el.type!=='color'&&el.tagName!=='SELECT'){let v=el.value;put(el.dataset.path,v,{typing:true})}});
 $('editorBody').onclick=async e=>{let el=e.target;if(el.id==='nt721RestoreArt'){for(const k of ['detailWatercolor','wishPanel','dressFrame'])data.images[k]=base.images[k];for(const k of Object.keys(nt721Rects))data.settings[k]=base.settings[k];for(const k of ['detailWatercolorEnabled','wishPanelEnabled','dressFrameEnabled'])data.settings[k]=true;persist();render();drawEditor();return}
  if(el.dataset.cropReset){delete data.settings['crop_'+el.dataset.cropReset];persist();render();drawEditor();return}
  if(el.dataset.timelineReset!==undefined){data.images[el.dataset.timelineReset]=base.images[el.dataset.timelineReset]||'';persist();render();drawEditor();return}
@@ -2782,15 +2803,15 @@ $('editorBody').onclick=async e=>{let el=e.target;if(el.id==='nt721RestoreArt'){
   if(presetBtn.dataset.bowChoice){data.settings.bowPreset=presetBtn.dataset.bowChoice;}
   persist();render();drawEditor();return;
  }
- if(el.id==='addEvent'){data.timeline.push({time:'12:00',label:'รายการพิธีใหม่',icon:data.images['event1']||'',customIcon:false});render();drawEditor();try{await commitDraft();inform('เพิ่มและบันทึกพิธีแล้ว')}catch(e){inform('บันทึกพิธีไม่ได้ กรุณาส่งออก HTML')}}
+ if(el.id==='addEvent'){data.timeline.push({time:'12:00',label:'รายการพิธีใหม่',icon:data.images['event1']||'',customIcon:false});try{await commitDraft();render();drawEditor();inform('เพิ่มและบันทึกพิธีแล้ว')}catch(e){inform('บันทึกพิธีไม่ได้ กรุณาส่งออก HTML')}}
  if(el.dataset.eventdel!==undefined){data.timeline.splice(+el.dataset.eventdel,1);persist();render();drawEditor()}
  if(el.dataset.eventmove){let [i,delta]=el.dataset.eventmove.split(',').map(Number),j=i+delta;if(j>=0&&j<data.timeline.length){[data.timeline[i],data.timeline[j]]=[data.timeline[j],data.timeline[i]];persist();render();drawEditor()}}
  if(el.id==='addColor'){data.palette.push('#d7d8c9');persist();render();drawEditor()}
  if(el.dataset.paldel!==undefined){data.palette.splice(+el.dataset.paldel,1);persist();render();drawEditor()}
- if(el.id==='addPhoto'){data.gallery.push({src:'',caption:''});render();drawEditor();try{await commitDraft();inform('เพิ่มช่องรูปแล้ว เลือกภาพที่ต้องการ')}catch(e){inform('บันทึกช่องรูปไม่ได้ กรุณาส่งออก HTML')}}
+ if(el.id==='addPhoto'){data.gallery.push({src:'',caption:''});try{await commitDraft();render();drawEditor();inform('เพิ่มช่องรูปแล้ว เลือกภาพที่ต้องการ')}catch(e){inform('บันทึกช่องรูปไม่ได้ กรุณาส่งออก HTML')}}
  if(el.dataset.gallerydel!==undefined){data.gallery.splice(+el.dataset.gallerydel,1);persist();render();drawEditor()}
  if(el.dataset.gallerymove){let [i,delta]=el.dataset.gallerymove.split(',').map(Number),j=i+delta;if(j>=0&&j<data.gallery.length){[data.gallery[i],data.gallery[j]]=[data.gallery[j],data.gallery[i]];persist();render();drawEditor()}}
- if(el.id==='clearDraft'){if(confirm('ล้างข้อมูลฉบับแก้ไขเฉพาะเครื่อง และคืนค่าจากไฟล์ล่าสุด?')){localStorage.removeItem('nt_wedding_v5_draft');data=clone(base);persist();render();drawEditor()}}
+ if(el.id==='clearDraft'){if(confirm('ล้างข้อมูลฉบับแก้ไขเฉพาะเครื่อง และคืนค่าจากไฟล์ล่าสุด?')){localStorage.removeItem('nt_wedding_v5_draft');nt7251ClearText();data=clone(base);persist();render();drawEditor()}}
 };
 async function fileData(file){return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
 async function imageData(file){const raw=await fileData(file);return await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{try{let max=1400,scale=Math.min(1,max/Math.max(im.width,im.height)),w=Math.max(1,Math.floor(im.width*scale)),h=Math.max(1,Math.floor(im.height*scale));const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let transparent=file.type==='image/png'||file.type==='image/webp';const compact=c.toDataURL('image/webp',.86);resolve(compact.startsWith('data:image/webp;')?compact:c.toDataURL(transparent?'image/png':'image/jpeg',.82))}catch(e){reject(e)}};im.onerror=()=>reject(new Error('เปิดรูปนี้ไม่ได้ กรุณาเลือก JPG / PNG / WebP หรือแปลง HEIC ก่อน'));im.src=raw})}
@@ -2838,7 +2859,7 @@ async function exportSite(){
   download(output,'index.html');
   inform('ส่งออกพร้อมรูปแล้ว · กรุณาอัปโหลด index.html แทนไฟล์เดิมบน GitHub จึงจะแชร์ข้อมูลใหม่ได้');
 }
-$('exportBtn').onclick=exportSite;$('restoreBtn').onclick=()=>{if(confirm('คืนค่าการออกแบบก่อนแก้ไขทั้งหมด?')){data=clone(base);persist();render();drawEditor()}};$('saveDraftBtn').onclick=saveDraftAction;
+$('exportBtn').onclick=exportSite;$('restoreBtn').onclick=()=>{if(confirm('คืนค่าการออกแบบก่อนแก้ไขทั้งหมด?')){nt7251ClearText();data=clone(base);persist();render();drawEditor()}};$('saveDraftBtn').onclick=saveDraftAction;
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLight();editorClose();closeHeartMenu()}});
 let revealObserver=null;
 function installPageMotion(){
