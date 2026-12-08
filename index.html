@@ -2808,7 +2808,7 @@ ${nt719Asset('timelineScrollFrame','กรอบภาพรวมทุกพ�
 <h3 class="edit-section-label">แก้เวลาและข้อความแต่ละพิธี</h3>${data.timeline.map(rowTimeline).join('')}<button class="add-btn" id="addEvent">＋ เพิ่มรายการกำหนดการ</button><h3 class="edit-section-label">DRESS CODE</h3>${field('settings.dressShape','รูปแบบสัญลักษณ์สี','select',optionSet('settings.dressShape',[['heart','หัวใจ ♥'],['circle','วงกลม ●'],['flower','ดอกไม้ ✿']]))}<div class="editor-help">เลือกจำนวนสีได้เอง กดเพิ่มหรือกดลบได้</div>${data.palette.map((color,i)=>`<div class="edit-row" style="display:flex;align-items:center;gap:12px"><span>สี ${i+1}</span><input type="color" data-pal="${i}" value="${safe(color)}" style="width:65px;height:40px"><button type="button" data-paldel="${i}" style="border:0;background:#fff;color:#855">ลบ</button></div>`).join('')}<button class="add-btn" id="addColor">＋ เพิ่มสี</button>`;
  if(tab==='gallery')html=`<h3 class="edit-section-label">แกลเลอรี่ภาพบ่าวสาว</h3>${editableAsset('galleryTitleArt','รูปหัวข้อแกลเลอรี่ / Our Love Story (ไม่บังคับ)')}${editableAsset('galleryFrame','กรอบรูปแกลเลอรี่รวม (ไม่บังคับ)')}${field('settings.galleryStyle','รูปแบบแสดงรูป','select',optionSet('settings.galleryStyle',[['polaroidClip','โพลารอยด์ไม้หนีบ เลื่อนซ้าย–ขวา (ใหม่)'],['portrait','รูปแนวตั้ง'],['square','รูปสี่เหลี่ยมจัตุรัส'],['wide','รูปแนวนอน'],['rounded','กรอบมนพิเศษ'],['soft','เงานุ่ม'],['polaroid','สไตล์โพลารอยด์'],['cinema','ภาพยนตร์']]))}${field('settings.galleryAutoplay','เล่นภาพอัตโนมัติ','select',optionSet('settings.galleryAutoplay',[[false,'เลื่อนเอง'],[true,'เลื่อนอัตโนมัติทุก 4.5 วินาที']]))}${data.gallery.map(galleryItem).join('')}<button class="add-btn" id="addPhoto">＋ เพิ่มรูปในแกลเลอรี่</button><p class="muted-note">เปลี่ยนรูปหัวข้อและกรอบของแกลเลอรี่ได้จากด้านบน แตะลูกศร ↑ ↓ เพื่อสลับลำดับรูป ข้อมูลจะรวมในไฟล์ HTML ที่ดาวน์โหลด</p>`;
  if(tab==='connections')html=`<h3 class="edit-section-label">เชื่อมต่อบริการออนไลน์</h3><div class="editor-help">GitHub Pages รองรับเว็บไซต์ แต่ไม่เก็บคำตอบ/คำอวยพรจากแขกให้เอง ต้องใช้ Google Forms และ Google Apps Script ตามไฟล์คู่มือที่ให้ (V7.21 มีไฟล์ Code.gs สำหรับรับคำอวยพรจริง)</div>${field('details.googleFormUrl','ลิงก์ Google Forms สำหรับ RSVP','url')}${field('details.wishesEndpoint','ลิงก์ Google Apps Script สำหรับคำอวยพร','url')}${field('details.mapUrl','ลิงก์ Google Maps / Google Maps Directions','url')}<p class="muted-note">Google Form ตั้งค่าคำถาม: ชื่อ-สกุล / ชื่อเล่น / มากี่คน / ฝั่งเจ้าสาวหรือเจ้าบ่าว / สามารถร่วมงานได้ไหม / ผู้ติดตาม / แพ้อาหาร พร้อมแยกส่วนกรณีไม่มา และปิดการจำกัดอีเมล</p><button type="button" id="clearDraft" class="add-btn">ล้างฉบับแก้ไขเฉพาะเครื่อง</button>`;
- if(tab==='connections')html='<h3 class="edit-section-label">นำข้อมูลจากการ์ดเวอร์ชันก่อนมาใช้</h3><p class="muted-note">เลือก index.html ที่ส่งออกจากเว็บเดิม จะนำเฉพาะข้อมูล รูป และการตั้งค่าเข้ามา ไม่เปลี่ยนโค้ด V7.26</p><input type="file" id="nt723Import">'+html;if(tab==='images')html=nt723VenueEditor()+html;if(tab==='gallery')html=nt723GalleryEditor()+html;$('editorBody').innerHTML=html.replace(/<img\b(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"');nt723RemoveControls();nt720SetupCrop();if(tab==='intro')renderEnvelopePresetThumbnails();}
+ if(tab==='connections')html='<h3 class="edit-section-label">นำข้อมูลจากการ์ดเวอร์ชันก่อนมาใช้</h3><p class="muted-note">เลือก index.html ที่ส่งออกจากเว็บเดิม จะนำเฉพาะข้อมูล รูป และการตั้งค่าเข้ามา ไม่เปลี่ยนโค้ด V7.27</p><input type="file" id="nt723Import">'+html;if(tab==='images')html=nt723VenueEditor()+html;if(tab==='gallery')html=nt723GalleryEditor()+html;$('editorBody').innerHTML=html.replace(/<img\b(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"');nt723RemoveControls();nt720SetupCrop();if(tab==='intro')renderEnvelopePresetThumbnails();}
 $('editorTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;try{sessionStorage.setItem('nt7251-tab',tab)}catch(e){}drawEditor()};
 $('editorBody').addEventListener('change',async e=>{let el=e.target;
  const fileBusy=el.type==='file'&&el.files?.length;if(fileBusy){$('saveDraftBtn').disabled=true;$('exportBtn').disabled=true;$('editorBody').inert=true;$('editorTabs').inert=true;}try{
@@ -2930,5 +2930,133 @@ boot().catch(e=>{console.error('Loading error:',e);render();installPageMotion()}
  document.addEventListener('visibilitychange',syncCountdown);
 })();
 </script>
+
+<style id="nt727-patch">
+:root{--nt727-card-width:min(100%,410px)}
+#thanks .footer{padding-top:16px!important;padding-bottom:118px!important;gap:12px!important}
+#thanks .footer-divider{margin:6px auto 14px!important;max-width:170px!important}
+#thanks .footer-logo{margin:6px auto 2px!important;width:min(30vw,108px)!important}
+#thanks .footer-copy{margin-top:2px!important;gap:6px!important}
+#thanks .footer-copy .thai{margin-bottom:2px!important}
+#thanks .footer-corner{width:min(34vw,134px)!important;max-width:134px!important;bottom:10px!important}
+#thanks .footer-corner.left{left:10px!important}
+#thanks .footer-corner.right{right:10px!important}
+
+#gallery .gallery-title-art{margin-top:26px!important;margin-bottom:8px!important;max-width:min(88vw,360px)!important}
+#gallery .gallery-stage{width:min(100%,420px)!important;max-width:420px!important;margin:0 auto!important}
+#gallery .gallery-stage.polaroidClip .nt-clip-card{z-index:4!important}
+#gallery .gallery-stage.polaroidClip .nt-clip-photo{left:9.8%!important;top:10.7%!important;width:80.4%!important;height:74.5%!important;border-radius:0!important;overflow:hidden!important;z-index:1!important}
+#gallery .gallery-stage.polaroidClip .nt-clip-photo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;clip-path:none!important}
+#gallery .gallery-stage.polaroidClip .nt-clip-frame{z-index:3!important}
+#gallery .gallery-stage.polaroidClip .nt723-rope{z-index:0!important}
+#gallery .gallery-stage.polaroidClip .gallery-item{position:relative!important;z-index:2!important}
+#gallery .gallery-track{margin-top:6px!important}
+#gallery .gallery-controls{margin-top:10px!important}
+#gallery #galleryHelp{margin:4px auto 0!important;text-align:center!important}
+#gallery .nt724-gallery-hint{margin-top:4px!important}
+
+#dress .nt721-dress,#gift .gift-area{max-width:var(--nt727-card-width)!important;width:min(100%,410px)!important;margin-left:auto!important;margin-right:auto!important}
+#dress .nt721-dress img,#gift .gift-area img{width:100%!important;height:auto!important}
+
+.nt727-gallery-crop{margin-top:10px;padding:10px;border:1px dashed #d8d0c0;border-radius:14px;background:#fffdf9}
+.nt727-gallery-crop label{display:block;font-size:12px;margin:6px 0 4px;color:#666}
+.nt727-gallery-crop input[type=range]{width:100%}
+.nt727-gallery-crop .mini{font-size:11px;color:#7c7c7c}
+</style>
+
+<script id="nt727-script">
+(function(){
+  function $(id){return document.getElementById(id)}
+  function nt727Num(v,fallback){v=Number(v);return Number.isFinite(v)?v:fallback}
+  function nt727GetCrop(i){
+    const g=(window.data&&Array.isArray(data.gallery)&&data.gallery[i])?data.gallery[i]:{};
+    const crop=g.crop||{};
+    return {x:nt727Num(crop.x,50),y:nt727Num(crop.y,50),z:nt727Num(crop.z,1)};
+  }
+  function nt727SetCrop(i,key,val){
+    if(!window.data||!Array.isArray(data.gallery)||!data.gallery[i])return;
+    data.gallery[i].crop=data.gallery[i].crop||{x:50,y:50,z:1};
+    data.gallery[i].crop[key]= key==='z' ? Math.max(1,Math.min(2.5,Number(val)||1)) : Math.max(0,Math.min(100,Number(val)||50));
+    if(typeof persist==='function') persist();
+    if(typeof renderGallery==='function') renderGallery();
+    nt727AfterRender();
+    if(typeof drawEditor==='function') drawEditor();
+  }
+  function nt727ResetCrop(i){ if(!window.data||!data.gallery||!data.gallery[i])return; data.gallery[i].crop={x:50,y:50,z:1}; if(typeof persist==='function') persist(); if(typeof renderGallery==='function') renderGallery(); nt727AfterRender(); if(typeof drawEditor==='function') drawEditor(); }
+  function nt727ApplyCalendarArt(){
+    const art=document.querySelector('#calendar .nt-v714-art-image');
+    if(!art||!window.data) return;
+    if(data.images && data.images.calendarArtCustom){ art.src=data.images.calendarArtCustom; art.dataset.custom='1'; }
+  }
+  function nt727MoveGalleryHelp(){
+    const help=$('galleryHelp');
+    const controls=document.querySelector('#gallery .gallery-controls');
+    if(help&&controls&&help.previousElementSibling!==controls){ controls.insertAdjacentElement('afterend',help); }
+  }
+  function nt727ApplyGalleryCrops(){
+    document.querySelectorAll('#galleryTrack .gallery-item').forEach((fig,i)=>{
+      const crop=nt727GetCrop(i);
+      const imgs=[];
+      const clip=fig.querySelector('.nt-clip-photo img'); if(clip) imgs.push(clip);
+      const first=Array.from(fig.children).find(el=>el.tagName==='IMG' && !el.classList.contains('gallery-custom-frame') && !el.classList.contains('nt-clip-frame'));
+      if(first) imgs.push(first);
+      imgs.forEach(img=>{
+        img.style.objectPosition=crop.x+'% '+crop.y+'%';
+        img.style.transform='scale('+crop.z+')';
+        img.style.transformOrigin='center center';
+      });
+    });
+  }
+  function nt727GalleryCropHtml(i){
+    const c=nt727GetCrop(i);
+    return `
+      <div class="nt727-gallery-crop" data-nt727-crop="${i}">
+        <b>ปรับมุม / ครอปรูปแกลเลอรี่</b>
+        <div class="mini">ใช้เหมือนการขยับรูปบ่าวสาว: เลื่อนซ้ายขวา เลื่อนขึ้นลง และซูม</div>
+        <label>เลื่อนซ้าย / ขวา</label><input type="range" min="0" max="100" step="1" value="${c.x}" data-nt727-range="x" data-nt727-index="${i}">
+        <label>เลื่อนขึ้น / ลง</label><input type="range" min="0" max="100" step="1" value="${c.y}" data-nt727-range="y" data-nt727-index="${i}">
+        <label>ซูมรูป</label><input type="range" min="1" max="2.5" step="0.01" value="${c.z}" data-nt727-range="z" data-nt727-index="${i}">
+        <div class="buttons" style="margin-top:8px"><button type="button" data-nt727-reset="${i}">คืนค่ามาตรฐาน</button></div>
+      </div>`;
+  }
+  function nt727EnhanceEditor(){
+    const ed=$('editorContent'); if(!ed) return;
+    const calSel=ed.querySelector('[data-path="settings.calendarStyle"]');
+    if(calSel && !ed.querySelector('[data-imgkey="calendarArtCustom"]')){
+      const host=calSel.closest('.edit-row')||calSel.parentElement;
+      const wrap=document.createElement('div');
+      wrap.innerHTML=`<div class="asset-edit" id="nt727CalendarArtWrap">${data.images&&data.images.calendarArtCustom?`<img src="${String(data.images.calendarArtCustom).replace(/"/g,'&quot;')}" alt="ภาพกรอบปฏิทิน">`:''}<div><b>อัปโหลดภาพกรอบปฏิทิน / Countdown เอง</b><input type="file" accept="image/*" data-imgkey="calendarArtCustom"><small>ถ้าอัปโหลด PNG/JPG ระบบจะนำไปแทนภาพกรอบปฏิทินสีน้ำในหน้าเว็บไซต์</small></div></div>`;
+      host.insertAdjacentElement('afterend',wrap.firstElementChild);
+    }
+    ed.querySelectorAll('[data-galleryimg]').forEach((input)=>{
+      const row=input.closest('.edit-row');
+      if(!row || row.querySelector('.nt727-gallery-crop')) return;
+      const idx=Number(input.getAttribute('data-galleryimg'));
+      row.insertAdjacentHTML('beforeend',nt727GalleryCropHtml(idx));
+    });
+  }
+  function nt727AfterRender(){
+    nt727ApplyCalendarArt();
+    nt727MoveGalleryHelp();
+    nt727ApplyGalleryCrops();
+  }
+  document.addEventListener('input',function(e){
+    const t=e.target;
+    if(t && t.matches('[data-nt727-range]')) nt727SetCrop(Number(t.getAttribute('data-nt727-index')),t.getAttribute('data-nt727-range'),t.value);
+  });
+  document.addEventListener('click',function(e){
+    const btn=e.target.closest('[data-nt727-reset]');
+    if(btn){ nt727ResetCrop(Number(btn.getAttribute('data-nt727-reset'))); }
+  });
+  const oldRender=window.render;
+  if(typeof oldRender==='function') window.render=function(){ const r=oldRender.apply(this,arguments); nt727AfterRender(); return r; };
+  const oldDrawEditor=window.drawEditor;
+  if(typeof oldDrawEditor==='function') window.drawEditor=function(){ const r=oldDrawEditor.apply(this,arguments); nt727EnhanceEditor(); return r; };
+  const oldRenderGallery=window.renderGallery;
+  if(typeof oldRenderGallery==='function') window.renderGallery=function(){ const r=oldRenderGallery.apply(this,arguments); nt727AfterRender(); return r; };
+  window.addEventListener('load',()=>{ nt727AfterRender(); nt727EnhanceEditor(); });
+})();
+</script>
+
 </body>
 </html>
