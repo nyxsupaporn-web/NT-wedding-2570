@@ -3058,5 +3058,134 @@ boot().catch(e=>{console.error('Loading error:',e);render();installPageMotion()}
 })();
 </script>
 
+
+
+<style id="nt728-patch">
+/* V7.28 follow-up fixes: footer flowers, gallery rotation, gift spacing, extra live calendar styles. */
+#thanks .footer{padding-bottom:106px!important}
+#thanks .footer-corner{width:min(40vw,158px)!important;max-width:158px!important;height:220px!important;max-height:220px!important;bottom:0!important;object-fit:cover!important;object-position:top center!important;opacity:1!important}
+#thanks .footer-corner.left{left:0!important}
+#thanks .footer-corner.right{right:0!important}
+
+/* Revert gallery hanging rotation/placement closer to V7.26. */
+#gallery.nt723-hanging .gallery-stage.polaroidClip{position:relative!important;width:100%!important;max-width:560px!important;height:auto!important;aspect-ratio:1/1.02!important;margin:4px auto 0!important;overflow:hidden!important;isolation:isolate}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .gallery-track{position:absolute!important;inset:0!important;height:100%!important;overflow:visible!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .gallery-item{position:absolute!important;top:12%!important;left:50%!important;width:44%!important;max-width:none!important;height:auto!important;aspect-ratio:1086/1448!important;transform-origin:50% 4%!important;transform:translateX(-50%) translateX(calc(var(--slide,0)*75%)) translateY(-5%) rotate(calc(var(--slide,0)*-7deg)) scale(.86)!important;opacity:.92!important;filter:none!important;z-index:auto!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .gallery-item.nt-current{transform:translateX(-50%) scale(1)!important;opacity:1!important;filter:drop-shadow(0 13px 12px #78685a2a)!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .gallery-item:not(.nt-visible){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .nt-clip-card{position:absolute!important;inset:0!important;display:block!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .nt-clip-photo{left:12.1%!important;top:13.0%!important;width:69%!important;height:64.4%!important;border-radius:3px!important;overflow:hidden!important;background:#f7f0e8!important;z-index:1!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .nt-clip-photo img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .nt-clip-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;z-index:3!important;pointer-events:none!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .nt-clip-caption{z-index:4!important;pointer-events:none!important}
+#gallery.nt723-hanging .gallery-stage.polaroidClip .gallery-item::after{content:none!important}
+#gallery.nt723-hanging .gallery-controls{display:grid!important;grid-template-columns:44px auto 44px;grid-template-rows:40px 25px;align-items:center;justify-content:center;column-gap:32px;row-gap:0;margin:0 auto 8px!important}
+
+/* Revert gift box/text spacing closer to V7.26 so the box no longer overlaps text. */
+#gift .gift-area{width:min(100%,420px)!important;max-width:420px!important;padding-top:12px!important;margin-top:4px!important;position:relative!important;isolation:isolate!important}
+#gift .gift-box,#gift .gift-area.open .gift-box{position:relative!important;display:block!important;width:175px!important;height:147px!important;aspect-ratio:auto!important;transform:scale(1.28)!important;transform-origin:50% 65%!important;margin:28px auto 32px!important;max-width:min(96vw,360px)!important;z-index:5!important}
+#gift .gift-area.open:not(.nt723-no-qr){padding-top:calc(var(--nt724-qr) + var(--nt724-gap))!important}
+#gift .gift-area .gift-reveal{top:0!important;width:min(62%,220px)!important;max-width:220px!important;z-index:2!important}
+#gift .gift-area.open:not(.nt723-no-qr) .gift-reveal{z-index:12!important}
+#gift #giftHint{position:relative!important;z-index:6!important;margin:8px auto 0!important}
+
+/* Extra calendar frame styles with live date/names/time/countdown. */
+#calendar .nt728-cal-meta{display:none;max-width:700px;margin:8px auto 10px;text-align:center;color:var(--accent)}
+#calendar .nt728-cal-meta .eyebrow{font:11px 'Cormorant Garamond',serif;letter-spacing:.26em;color:#9a947f;margin-bottom:4px}
+#calendar .nt728-cal-meta .names{font:clamp(26px,6.2vw,52px)/1.02 'Cormorant Garamond',serif;letter-spacing:.02em;color:#6d744f}
+#calendar .nt728-cal-meta .thai-names{font:12px/1.5 'Noto Serif Thai',serif;color:#877f73;margin-top:6px}
+#calendar .nt728-cal-meta .time{font:12px/1.6 'Noto Sans Thai',sans-serif;color:#8c8576;letter-spacing:.06em;margin-top:6px}
+#calendar[class*="calstyle-arch-"] .nt728-cal-meta,
+#calendar.calstyle-ribbon-note .nt728-cal-meta,
+#calendar.calstyle-garden-lantern .nt728-cal-meta,
+#calendar.calstyle-tag-countdown .nt728-cal-meta{display:block}
+#calendar.calstyle-arch-bouquet{padding:22px 12px 24px!important}
+#calendar.calstyle-arch-bouquet .calendar-head{max-width:420px;background:linear-gradient(180deg,#fffdfa,#f9f2e9);border:2px solid #e9d4bf;border-radius:140px 140px 18px 18px;padding:18px 10px 14px;box-shadow:0 12px 26px #8a75541a;position:relative}
+#calendar.calstyle-arch-bouquet .calendar-grid{max-width:348px;padding:16px 14px 12px;background:#fffdf9;border:1px solid #eadfce;border-radius:22px;box-shadow:0 8px 18px #8e7d6210}
+#calendar.calstyle-arch-bouquet .countdown{gap:12px;flex-wrap:wrap;max-width:360px}
+#calendar.calstyle-arch-bouquet .countdown>div{min-width:72px;padding:12px 8px;background:#fff9f8;border:1px solid #ebd6d4;border-radius:20px;box-shadow:0 8px 16px #e2ccd114}
+#calendar.calstyle-arch-bouquet .countdown b{font-size:42px}
+
+#calendar.calstyle-ribbon-note{padding:18px 12px 24px!important}
+#calendar.calstyle-ribbon-note .calendar-head{max-width:430px;background:#fffdf9;border:2px double #cba76e;border-radius:18px;padding:16px 8px 12px;box-shadow:0 10px 20px #b89e7216}
+#calendar.calstyle-ribbon-note .calendar-grid{max-width:360px;padding:18px 16px 14px;background:linear-gradient(180deg,#fefcf7,#fbf4ec);border:1px solid #ead7c6;border-radius:12px;box-shadow:0 10px 24px #8c7d6b10}
+#calendar.calstyle-ribbon-note .calendar-grid span.day-selected{background:#e9b0bc;color:#fff}
+#calendar.calstyle-ribbon-note .countdown{gap:10px;flex-wrap:wrap;max-width:385px}
+#calendar.calstyle-ribbon-note .countdown>div{min-width:78px;padding:12px 8px;background:#fff;border:2px solid #efcfda;border-radius:14px;position:relative}
+#calendar.calstyle-ribbon-note .countdown>div:before{content:'';position:absolute;inset:6px;border:1px solid #f5e5eb;border-radius:10px;pointer-events:none}
+
+#calendar.calstyle-garden-lantern{padding:18px 10px 24px!important}
+#calendar.calstyle-garden-lantern .calendar-head{max-width:430px;background:linear-gradient(180deg,#fffefa,#f7f0e7);border-radius:26px;padding:18px 10px 12px;border:1px solid #e9dbc7;box-shadow:0 10px 22px #8e816812;position:relative}
+#calendar.calstyle-garden-lantern .calendar-head:before,#calendar.calstyle-garden-lantern .calendar-head:after{content:'✦';position:absolute;top:16px;font-size:16px;color:#d0ad67}
+#calendar.calstyle-garden-lantern .calendar-head:before{left:16px}#calendar.calstyle-garden-lantern .calendar-head:after{right:16px}
+#calendar.calstyle-garden-lantern .calendar-grid{max-width:356px;padding:16px 14px;background:#fffdf8;border:1px solid #e6dbc8;border-radius:20px}
+#calendar.calstyle-garden-lantern .countdown{gap:12px;max-width:380px;flex-wrap:wrap}
+#calendar.calstyle-garden-lantern .countdown>div{min-width:76px;padding:12px 8px;background:linear-gradient(180deg,#fffdf8,#faf4ea);border:1px solid #e7d2b8;border-radius:18px;box-shadow:0 8px 18px #c9ad7a14}
+
+#calendar.calstyle-tag-countdown{padding:18px 10px 24px!important}
+#calendar.calstyle-tag-countdown .calendar-head{max-width:420px;background:#fffdf8;border:1px solid #e7dac7;border-radius:30px;padding:14px 8px 12px}
+#calendar.calstyle-tag-countdown .calendar-grid{max-width:340px;padding:14px 12px;background:#fffdf8;border:1px solid #eadfce;border-radius:18px}
+#calendar.calstyle-tag-countdown .countdown{gap:10px;max-width:390px;flex-wrap:wrap}
+#calendar.calstyle-tag-countdown .countdown>div{min-width:80px;padding:14px 8px 10px;background:#fff9fb;border:1px solid #efcfd8;border-radius:14px 14px 26px 26px;box-shadow:0 10px 18px #d5b6bf10;position:relative}
+#calendar.calstyle-tag-countdown .countdown>div:before{content:'🎀';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:18px}
+#calendar.calstyle-tag-countdown .countdown b{font-size:38px}
+</style>
+
+<script id="nt728-script">
+(function(){
+  function ensureCalendarMeta(){
+    const cal=document.getElementById('calendar'); if(!cal) return null;
+    let meta=cal.querySelector('.nt728-cal-meta');
+    if(!meta){
+      meta=document.createElement('div');
+      meta.className='nt728-cal-meta';
+      meta.innerHTML='<div class="eyebrow">THE WEDDING OF</div><div class="names"></div><div class="thai-names"></div><div class="time"></div>';
+      const head=cal.querySelector('.heading');
+      if(head) head.insertAdjacentElement('afterend',meta); else cal.prepend(meta);
+    }
+    return meta;
+  }
+  function dateInfo(){
+    const raw=(window.data&&data.details&&data.details.date)||'2027-05-15';
+    const [y,m,d]=String(raw).split('-').map(Number);
+    const dt=new Date(y||2027,(m||5)-1,d||15);
+    const thMonths=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const thDays=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+    return {day:dt.getDate(),month:thMonths[dt.getMonth()],year:dt.getFullYear()+543,weekday:thDays[dt.getDay()]};
+  }
+  function syncCalendarMeta(){
+    const meta=ensureCalendarMeta(); if(!meta || !window.data) return;
+    const names=meta.querySelector('.names');
+    const thai=meta.querySelector('.thai-names');
+    const time=meta.querySelector('.time');
+    const brideEn=(data.details.brideEnglish||'SUPAPORN').trim();
+    const groomEn=(data.details.groomEnglish||'SANTIKORN').trim();
+    const brideTh=(data.details.brideThai||'').trim();
+    const groomTh=(data.details.groomThai||'').trim();
+    const t=(data.details.weddingTime||'07:39').trim();
+    const d=dateInfo();
+    names.textContent=brideEn+'  ♡  '+groomEn;
+    thai.textContent=[brideTh,groomTh].filter(Boolean).join('   •   ');
+    time.textContent='วัน'+d.weekday+' '+d.day+' '+d.month+' '+d.year+'  |  เวลา '+t+' น.';
+  }
+  function addCalendarOptions(){
+    const sel=document.querySelector('#editorContent [data-path="settings.calendarStyle"]');
+    if(!sel) return;
+    const opts=[
+      ['arch-bouquet','ซุ้มดอกไม้โค้ง + ปฏิทิน + เคานต์ดาวน์'],
+      ['ribbon-note','โน้ต/ริบบิ้นหวาน + ปฏิทิน + เคานต์ดาวน์'],
+      ['garden-lantern','สวนหวาน + ปฏิทิน + เคานต์ดาวน์'],
+      ['tag-countdown','แท็กแขวน + ปฏิทิน + เคานต์ดาวน์']
+    ];
+    opts.forEach(([v,l])=>{ if(!sel.querySelector('option[value="'+v+'"]')){ const o=document.createElement('option'); o.value=v; o.textContent=l; sel.appendChild(o);} });
+  }
+  const oldRender=window.render;
+  if(typeof oldRender==='function') window.render=function(){ const r=oldRender.apply(this,arguments); syncCalendarMeta(); return r; };
+  const oldDrawEditor=window.drawEditor;
+  if(typeof oldDrawEditor==='function') window.drawEditor=function(){ const r=oldDrawEditor.apply(this,arguments); addCalendarOptions(); return r; };
+  window.addEventListener('load',()=>{ syncCalendarMeta(); addCalendarOptions(); });
+})();
+</script>
+
 </body>
 </html>
